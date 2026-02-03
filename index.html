@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FALKTALE READING</title>
+    <style>
+        /* All CSS styles remain identical to previous version */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 25px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid #8B4513;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #8B4513, #D2691E, #8B4513);
+        }
+        
+        h1 {
+            color: #8B4513;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+        }
+        
+        .subtitle {
+            color: #654321;
+            font-size: 1.3em;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+        
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 35px;
+            border: 1px solid #e0d6c9;
+            position: relative;
+        }
+        
+        .instructions::before {
+            content: "📝";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1.5em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .instructions h2 {
+            color: #654321;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #D2691E;
+            padding-bottom: 10px;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+        }
+        
+        .instructions p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        
+        .exercise-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-top: 5px solid;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .exercise-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        
+        .exercise-title {
+            font-size: 1.5em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2c3e50;
+        }
+        
+        .exercise-number {
+            background: #8B4513;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #D2691E;
+            transition: all 0.3s ease;
+        }
+        
+        .question.correct {
+            background-color: #e8f5e8;
+            border-left-color: #27ae60;
+        }
+        
+        .question.incorrect {
+            background-color: #ffeaea;
+            border-left-color: #e74c3c;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #8B4513;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05em;
+        }
+        
+        .option:hover {
+            background-color: #f0f0f0;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: #3498db;
+            color: #0d47a1;
+        }
+        
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #27ae60;
+            color: #155724;
+        }
+        
+        .option.incorrect {
+            background-color: #f8d7da;
+            border-color: #e74c3c;
+            color: #721c24;
+        }
+        
+        .option-letter {
+            background: #8B4513;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        /* True/False specific styles */
+        .tf-options {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .tf-option {
+            padding: 12px 25px;
+            border: 2px solid green;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+            min-width: 100px;
+            transition: all 1.2s;
+        }
+        
+        .tf-option.selected {
+            transform: scale(1.05);
+        }
+        
+        .tf-option.correct {
+            background-color: #d4edda;
+            border-color: #27ae60;
+            color: #155724;
+        }
+        
+        .tf-option.incorrect {
+            background-color: #f8d7da;
+            border-color: #e74c3c;
+            color: #721c24;
+        }
+        
+        /* Matching exercise styles */
+        .matching-exercise {
+            margin-top: 20px;
+        }
+        
+        .matching-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+        
+        .matching-row.correct {
+            background-color: #e8f5e8;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .matching-row.incorrect {
+            background-color: #ffeaea;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .matching-word {
+            flex: 1;
+            font-weight: bold;
+            color: #8B4513;
+            font-size: 1.1em;
+        }
+        
+        .matching-select {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 1em;
+            min-width: 200px;
+            transition: all 0.3s;
+        }
+        
+        .matching-select:hover {
+            border-color: #3498db;
+        }
+        
+        .matching-select.correct {
+            background-color: #d4edda;
+            border-color: #27ae60;
+            color: #155724;
+        }
+        
+        .matching-select.incorrect {
+            background-color: #f8d7da;
+            border-color: #e74c3c;
+            color: #721c24;
+        }
+        
+        .feedback {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .correct-feedback {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .incorrect-feedback {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .control-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        button {
+            padding: 16px 35px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        #validateBtn {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+        }
+        
+        #validateBtn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #219653, #27ae60);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+        }
+        
+        #resetBtn {
+            background: linear-gradient(135deg, #e74c3c, #e67e22);
+            color: white;
+        }
+        
+        #resetBtn:hover {
+            background: linear-gradient(135deg, #c0392b, #d35400);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.3);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .score-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            margin: 40px auto;
+            max-width: 600px;
+            display: none;
+            animation: slideUp 0.8s ease;
+            border-top: 8px solid;
+            border-image: linear-gradient(90deg, #8B4513, #D2691E, #8B4513) 1;
+        }
+        
+        .score-display {
+            font-size: 5em;
+            font-weight: bold;
+            color: #8B4513;
+            margin: 20px 0;
+            text-shadow: 3px 3px 0 #f0f0f0;
+            animation: pulse 2s infinite;
+        }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .score-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(#27ae60 0deg, #f0f0f0 0deg);
+            border-radius: 50%;
+            transition: background 1.5s ease;
+        }
+        
+        .score-text {
+            position: relative;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            z-index: 1;
+            background: white;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .appreciation {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        
+        .excellent {
+            color: #27ae60;
+            background: #e8f5e8 !important;
+        }
+        
+        .very-good {
+            color: #3498db;
+            background: #e3f2fd !important;
+        }
+        
+        .good {
+            color: #f39c12;
+            background: #fef9e7 !important;
+        }
+        
+        .needs-improvement {
+            color: #e74c3c;
+            background: #ffeaea !important;
+        }
+        
+        .results-summary {
+            text-align: left;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #8B4513;
+        }
+        
+        .results-summary h3 {
+            color: #8B4513;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .exercise-color {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            .control-buttons {
+                flex-direction: column;
+            }
+            
+            .tf-options {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .matching-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .matching-select {
+                min-width: 100%;
+            }
+            
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .score-text {
+                width: 120px;
+                height: 120px;
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>FALKTALE READING</h1>
+        <div class="subtitle">Comprehension Exercises</div>
+        <p>Complete all exercises based on the story "Bakary and Souleymane".</p>
+    </div>
+    
+    <div class="instructions">
+        <h2>Instructions</h2>
+        <p>📚 You have already read the story "Bakary and Souleymane".</p>
+        <p>✅ Complete all 6 exercises below to test your understanding.</p>
+        <p>🎯 After completing all exercises, click "Validate All Answers" to check your results.</p>
+        <p>🔄 Use "Reset All Answers" to start over if needed.</p>
+    </div>
+    
+    <div class="exercise-container" style="border-top-color: #3498db;">
+        <div class="exercise-title">
+            <div class="exercise-number">1</div>
+            <span>Reading Comprehension (Multiple Choice)</span>
+        </div>
+        <p style="margin-bottom: 20px; color: #666; font-style: italic;">Choose the correct answer for each question.</p>
+        
+        <div class="question" id="q1">
+            <div class="question-number">1. What was Bakary's fundamental principle?</div>
+            <div class="options">
+                <div class="option" data-question="1" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>Money is everything</span>
+                </div>
+                <div class="option" data-question="1" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>Family comes first</span>
+                </div>
+                <div class="option" data-question="1" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>Education solves all problems</span>
+                </div>
+                <div class="option" data-question="1" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>Trust above all</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb1"></div>
+        </div>
+        
+        <div class="question" id="q2">
+            <div class="question-number">2. What was Bakary's job?</div>
+            <div class="options">
+                <div class="option" data-question="2" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>Construction worker</span>
+                </div>
+                <div class="option" data-question="2" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>Taxi driver</span>
+                </div>
+                <div class="option" data-question="2" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>Teacher</span>
+                </div>
+                <div class="option" data-question="2" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>Office worker</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb2"></div>
+        </div>
+        
+        <div class="question" id="q3">
+            <div class="question-number">3. What did Bakary do to protect Souleymane?</div>
+            <div class="options">
+                <div class="option" data-question="3" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>Protected him from bullies, hunger, and discouragement</span>
+                </div>
+                <div class="option" data-question="3" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>Gave him expensive gifts</span>
+                </div>
+                <div class="option" data-question="3" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>Hired a private tutor for him</span>
+                </div>
+                <div class="option" data-question="3" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>Sent him to live with relatives</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb3"></div>
+        </div>
+    </div>
+    
+    <div class="exercise-container" style="border-top-color: #e74c3c;">
+        <div class="exercise-title">
+            <div class="exercise-number">2</div>
+            <span>True / False / Not Given</span>
+        </div>
+        <p style="margin-bottom: 20px; color: #666; font-style: italic;">Write T (True), F (False), or NG (Not Given) for each statement.</p>
+        
+        <div class="question" id="q4">
+            <div class="question-number">1. Bakary grew up in poverty in the red earth neighborhood.</div>
+            <div class="tf-options">
+                <div class="tf-option" data-question="4" data-value="T">T (True)</div>
+                <div class="tf-option" data-question="4" data-value="F">F (False)</div>
+                <div class="tf-option" data-question="4" data-value="NG">NG (Not Given)</div>
+       </div>
+            <div class="feedback" id="fb4"></div>
+        </div>
+        
+        <div class="question" id="q5">
+            <div class="question-number">2. Souleymane failed in school and dropped out.</div>
+            <div class="tf-options">
+                <div class="tf-option" data-question="5" data-value="T">T (True)</div>
+                <div class="tf-option" data-question="5" data-value="F">F (False)</div>
+                <div class="tf-option" data-question="5" data-value="NG">NG (Not Given)</div>
+            </div>
+            <div class="feedback" id="fb5"></div>
+        </div>
+        
+        <div class="question" id="q6">
+            <div class="question-number">3. Bakary worked as a mechanic in a garage.</div>
+            <div class="tf-options">
+                <div class="tf-option" data-question="6" data-value="T">T (True)</div>
+                <div class="tf-option" data-question="6" data-value="F">F (False)</div>
+                <div class="tf-option" data-question="6" data-value="NG">NG (Not Given)</div>
+            </div>
+            <div class="feedback" id="fb6"></div>
+        </div>
+        
+        <div class="question" id="q7">
+            <div class="question-number">4. The accident happened on a rainy night.</div>
+            <div class="tf-options">
+                <div class="tf-option" data-question="7" data-value="T">T (True)</div>
+                <div class="tf-option" data-question="7" data-value="F">F (False)</div>
+                <div class="tf-option" data-question="7" data-value="NG">NG (Not Given)</div>
+            </div>
+            <div class="feedback" id="fb7"></div>
+        </div>
+        
+        <div class="question" id="q8">
+            <div class="question-number">5. Souleymane helped Bakary financially after the accident.</div>
+            <div class="tf-options">
+                <div class="tf-option" data-question="8" data-value="T">T (True)</div>
+                <div class="tf-option" data-question="8" data-value="F">F (False)</div>
+                <div class="tf-option" data-question="8" data-value="NG">NG (Not Given)</div>
+            </div>
+            <div class="feedback" id="fb8"></div>
+        </div>
+        
+        <div class="question" id="q9">
+            <div class="question-number">6. Bakary forgave Souleymane completely.</div>
+            <div class="tf-options">
+                <div class="tf-option" data-question="9" data-value="T">T (True)</div>
+                <div class="tf-option" data-question="9" data-value="F">F (False)</div>
+                <div class="tf-option" data-question="9" data-value="NG">NG (Not Given)</div>
+            </div>
+            <div class="feedback" id="fb9"></div>
+        </div>
+        
+        <div class="question" id="q10">
+            <div class="question-number">7. Bakary returned to live with Souleymane in the end.</div>
+            <div class="tf-options">
+                <div class="tf-option" data-question="10" data-value="T">T (True)</div>
+                <div class="tf-option" data-question="10" data-value="F">F (False)</div>
+                <div class="tf-option" data-question="10" data-value="NG">NG (Not Given)</div>
+            </div>
+            <div class="feedback" id="fb10"></div>
+        </div>
+    </div>
+    
+    <div class="exercise-container" style="border-top-color: #9b59b6;">
+        <div class="exercise-title">
+            <div class="exercise-number">3</div>
+            <span>Vocabulary Matching</span>
+        </div>
+        <p style="margin-bottom: 20px; color: #666; font-style: italic;">Select the correct meaning for each word from the dropdown menu.</p>
+        
+        <div class="matching-exercise">
+            <div class="matching-row" id="match1">
+                <div class="matching-word">a) porridge</div>
+                <select class="matching-select" data-question="14" data-word="a">
+                    <option value="">Select meaning...</option>
+                    <option value="1">a simple dish of oatmeal or other grain boiled in water or milk</option>
+                    <option value="2">a feeling of sadness and loss of hope</option>
+                    <option value="3">sleep taken quickly when possible</option>
+                    <option value="4">the quality of being determined to succeed</option>
+                </select>
+            </div>
+            
+            <div class="matching-row" id="match2">
+                <div class="matching-word">b) discouragement</div>
+                <select class="matching-select" data-question="14" data-word="b">
+                    <option value="">Select meaning...</option>
+                    <option value="1">a simple dish of oatmeal or other grain boiled in water or milk</option>
+                    <option value="2">a feeling of sadness and loss of hope</option>
+                    <option value="3">sleep taken quickly when possible</option>
+                    <option value="4">the quality of being determined to succeed</option>
+                </select>
+            </div>
+            
+            <div class="matching-row" id="match3">
+                <div class="matching-word">c) stolen naps</div>
+                <select class="matching-select" data-question="14" data-word="c">
+                    <option value="">Select meaning...</option>
+                    <option value="1">a simple dish of oatmeal or other grain boiled in water or milk</option>
+                    <option value="2">a feeling of sadness and loss of hope</option>
+                    <option value="3">sleep taken quickly when possible</option>
+                    <option value="4">the quality of being determined to succeed</option>
+                </select>
+            </div>
+            
+            <div class="matching-row" id="match4">
+                <div class="matching-word">d) determination</div>
+                <select class="matching-select" data-question="14" data-word="d">
+                    <option value="">Select meaning...</option>
+                    <option value="1">a simple dish of oatmeal or other grain boiled in water or milk</option>
+                    <option value="2">a feeling of sadness and loss of hope</option>
+                    <option value="3">sleep taken quickly when possible</option>
+                    <option value="4">the quality of being determined to succeed</option>
+                </select>
+            </div>
+        </div>
+        <div class="feedback" id="fb14" style="margin-top: 20px;"></div>
+    </div>
+    
+    <div class="exercise-container" style="border-top-color: #2ecc71;">
+        <div class="exercise-title">
+            <div class="exercise-number">4</div>
+            <span>Grammar Practice</span>
+        </div>
+        <p style="margin-bottom: 20px; color: #666; font-style: italic;">Choose the correct grammatical form for each sentence.</p>
+        
+        <div class="question" id="q15">
+            <div class="question-number">1. Bakary ______ a taxi driver in an old yellow and black car.</div>
+            <div class="options">
+                <div class="option" data-question="15" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>was</span>
+                </div>
+                <div class="option" data-question="15" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>is</span>
+                </div>
+                <div class="option" data-question="15" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>were</span>
+                </div>
+                <div class="option" data-question="15" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>be</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb15"></div>
+        </div>
+        
+        <div class="question" id="q16">
+            <div class="question-number">2. He ______ Souleymane to school with shoes full of holes.</div>
+            <div class="options">
+                <div class="option" data-question="16" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>send</span>
+                </div>
+                <div class="option" data-question="16" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>sends</span>
+                </div>
+                <div class="option" data-question="16" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>sent</span>
+                </div>
+                <div class="option" data-question="16" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>sending</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb16"></div>
+        </div>
+        
+        <div class="question" id="q17">
+            <div class="question-number">3. Souleymane ______ years later after falling from grace.</div>
+            <div class="options">
+                <div class="option" data-question="17" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>find</span>
+                </div>
+                <div class="option" data-question="17" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>finds</span>
+                </div>
+                <div class="option" data-question="17" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>found</span>
+                </div>
+                <div class="option" data-question="17" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>finding</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb17"></div>
+        </div>
+    </div>
+    
+    <div class="exercise-container" style="border-top-color: #f39c12;">
+        <div class="exercise-title">
+            <div class="exercise-number">5</div>
+            <span>Understanding Details</span>
+        </div>
+        
+        <div class="question" id="q18">
+            <div class="question-number">1. What happened to Bakary's parents?</div>
+            <div class="options">
+                <div class="option" data-question="18" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>They moved to another city</span>
+                </div>
+                <div class="option" data-question="18" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>They died in a double tragedy, leaving the house silent</span>
+                </div>
+                <div class="option" data-question="18" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>They abandoned their children</span>
+                </div>
+                <div class="option" data-question="18" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>They became ill and were hospitalized</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb18"></div>
+        </div>
+        
+        <div class="question" id="q19">
+            <div class="question-number">2. What color was Bakary's taxi?</div>
+            <div class="options">
+                <div class="option" data-question="19" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>Red and white</span>
+                </div>
+                <div class="option" data-question="19" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>Blue and silver</span>
+                </div>
+                <div class="option" data-question="19" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>Yellow and black</span>
+                </div>
+                <div class="option" data-question="19" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>Green and white</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb19"></div>
+        </div>
+        
+        <div class="question" id="q20">
+            <div class="question-number">3. What caused Bakary's accident?</div>
+            <div class="options">
+                <div class="option" data-question="20" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>He fell asleep at the wheel</span>
+                </div>
+                <div class="option" data-question="20" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>A slippery road and a truck changing lanes</span>
+                </div>
+                <div class="option" data-question="20" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>Brake failure</span>
+                </div>
+                <div class="option" data-question="20" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>Another car running a red light</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb20"></div>
+        </div>
+    </div>
+    
+    <div class="exercise-container" style="border-top-color: #1abc9c;">
+        <div class="exercise-title">
+            <div class="exercise-number">6</div>
+            <span>Story Themes and Messages</span>
+        </div>
+        
+        <div class="question" id="q21">
+            <div class="question-number">1. What was Bakary's sacrifice for Souleymane?</div>
+            <div class="options">
+                <div class="option" data-question="21" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>He gave up his own education and worked day and night</span>
+                </div>
+                <div class="option" data-question="21" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>He moved to another country</span>
+                </div>
+                <div class="option" data-question="21" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>He sold their family house</span>
+                </div>
+                <div class="option" data-question="21" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>He took out a large loan</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb21"></div>
+        </div>
+        
+        <div class="question" id="q22">
+            <div class="question-number">2. What did Bakary say when Souleymane found him years later?</div>
+            <div class="options">
+                <div class="option" data-question="22" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>"I never want to see you again"</span>
+                </div>
+                <div class="option" data-question="22" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>"I already forgave you, but trust died that day"</span>
+                </div>
+                <div class="option" data-question="22" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>"You have ruined my life"</span>
+                </div>
+                <div class="option" data-question="22" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>"Let's forget the past and start over"</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb22"></div>
+        </div>
+        
+        <div class="question" id="q23">
+            <div class="question-number">3. What is the main theme of this story?</div>
+            <div class="options">
+                <div class="option" data-question="23" data-value="A">
+                    <div class="option-letter">a</div>
+                    <span>The importance of wealth and success</span>
+                </div>
+                <div class="option" data-question="23" data-value="B">
+                    <div class="option-letter">b</div>
+                    <span>The dangers of city life</span>
+                </div>
+                <div class="option" data-question="23" data-value="C">
+                    <div class="option-letter">c</div>
+                    <span>Sacrifice, betrayal, and the limits of forgiveness</span>
+                </div>
+                <div class="option" data-question="23" data-value="D">
+                    <div class="option-letter">d</div>
+                    <span>The value of formal education</span>
+                </div>
+            </div>
+            <div class="feedback" id="fb23"></div>
+        </div>
+    </div>
+    
+    <div class="control-buttons">
+        <button id="validateBtn">
+            <span style="font-size: 1.2em;">✓</span> Validate All Answers
+        </button>
+        <button id="resetBtn">
+            <span style="font-size: 1.2em;">↺</span> Reset All Answers
+        </button>
+    </div>
+    
+    <div class="score-container" id="scoreContainer">
+        <h2 style="color: #8B4513; font-size: 2em; margin-bottom: 20px;">Your Reading Comprehension Score</h2>
+        
+        <div class="score-circle">
+            <div class="score-fill" id="scoreFill"></div>
+            <div class="score-text" id="scoreText">0%</div>
+        </div>
+        
+        <div class="appreciation" id="appreciationMessage"></div>
+        
+        <div class="results-summary">
+            <h3>Exercise Results Summary</h3>
+            <div id="exerciseSummary"></div>
+        </div>
+        
+        <p style="margin-top: 25px; color: #666; font-style: italic;">
+            <span style="font-size: 1.2em;">📚</span> Keep reading and practicing! Every story has wisdom to share.
+        </p>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+            // Correct answers based on "Bakary and Souleymane"
+            const correctAnswers = {
+                // Exercise 1: Multiple Choice
+                '1': 'B', // b) Family comes first
+                '2': 'B', // b) Taxi driver
+                '3': 'A', // a) Protected him from bullies, hunger, and discouragement
+                
+                // Exercise 2: True/False/Not Given
+                '4': 'T', // T - Bakary grew up in poverty
+                '5': 'F', // F - Souleymane succeeded brilliantly
+                '6': 'F', // F - Bakary worked as a taxi driver, not a mechanic
+                '7': 'T', // T - Accident happened on a rainy night
+                '8': 'F', // F - Souleymane betrayed Bakary, didn't help him
+                '9': 'T', // T - Bakary forgave Souleymane
+                '10': 'F', // F - Bakary never returned to live with Souleymane
+                
+                // Exercise 3: Vocabulary Matching
+                '14a': '1', // porridge → a simple dish of oatmeal or other grain boiled in water or milk
+                '14b': '2', // discouragement → a feeling of sadness and loss of hope
+                '14c': '3', // stolen naps → sleep taken quickly when possible
+                '14d': '4', // determination → the quality of being determined to succeed
+                
+                // Exercise 4: Grammar
+                '15': 'A', // a) was
+                '16': 'C', // c) sent
+                '17': 'C', // c) found
+                
+                // Exercise 5: Understanding Details
+                '18': 'B', // b) They died in a double tragedy, leaving the house silent
+                '19': 'C', // c) Yellow and black
+                '20': 'B', // b) A slippery road and a truck changing lanes
+                
+                // Exercise 6: Story Themes
+                '21': 'A', // a) He gave up his own education and worked day and night
+                '22': 'B', // b) "I already forgave you, but trust died that day"
+                '23': 'C'  // c) Sacrifice, betrayal, and the limits of forgiveness
+            };
+            
+            // Store user answers
+            let userAnswers = {};
+            let isSubmitted = false;
+            
+            // DOM Elements
+            const validateBtn = document.getElementById('validateBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const scoreContainer = document.getElementById('scoreContainer');
+            const scoreText = document.getElementById('scoreText');
+            const scoreFill = document.getElementById('scoreFill');
+            const appreciationMessage = document.getElementById('appreciationMessage');
+            const exerciseSummary = document.getElementById('exerciseSummary');
+            // Initialize event listeners for multiple choice questions
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    if (isSubmitted) return;
+                    
+                    const questionId = this.getAttribute('data-question');
+                    const value = this.getAttribute('data-value');
+                    
+                    // Remove selection from other options in same question
+                    document.querySelectorAll(`.option[data-question="${questionId}"]`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Select clicked option
+                    this.classList.add('selected');
+                    
+                    // Save answer
+                    userAnswers[questionId] = value;
+                });
+            });
+            
+            // Initialize event listeners for True/False questions
+            document.querySelectorAll('.tf-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    if (isSubmitted) return;
+                    
+                    const questionId = this.getAttribute('data-question');
+                    const value = this.getAttribute('data-value');
+                    
+                    // Remove selection from other options in same question
+                    document.querySelectorAll(`.tf-option[data-question="${questionId}"]`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Select clicked option
+                    this.classList.add('selected');
+                    
+                    // Save answer
+                    userAnswers[questionId] = value;
+                });
+            });
+            
+            // Initialize event listeners for matching exercise (select dropdowns)
+            document.querySelectorAll('.matching-select').forEach(select => {
+                select.addEventListener('change', function() {
+                    if (isSubmitted) return;
+                    
+                    const questionId = this.getAttribute('data-question');
+                    const word = this.getAttribute('data-word');
+                    const value = this.value;
+                    
+                    // Save answer for this specific word
+                    userAnswers[`${questionId}${word}`] = value;
+                    
+                    // Also store in a combined format for easy checking
+                    if (!userAnswers[questionId]) {
+                        userAnswers[questionId] = {};
+                    }
+                    userAnswers[questionId][word] = value;
+                });
+            });
+            
+            // Reset button functionality
+            resetBtn.addEventListener('click', function() {
+                isSubmitted = false;
+                
+                // Reset all selections
+                document.querySelectorAll('.option.selected, .tf-option.selected').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                
+                // Reset dropdowns
+                document.querySelectorAll('.matching-select').forEach(select => {
+                    select.value = '';
+                    select.classList.remove('correct', 'incorrect');
+                });
+                
+                // Reset matching rows
+                document.querySelectorAll('.matching-row').forEach(row => {
+                    row.classList.remove('correct', 'incorrect');
+                });
+                
+                // Reset feedback
+                document.querySelectorAll('.feedback').forEach(fb => {
+                    fb.style.display = 'none';
+                    fb.textContent = '';
+                });
+                
+                // Reset question styling
+                document.querySelectorAll('.question').forEach(q => {
+                    q.classList.remove('correct', 'incorrect');
+                });
+                
+                // Reset option styling
+                document.querySelectorAll('.option, .tf-option').forEach(item => {
+                    item.classList.remove('correct', 'incorrect');
+                });
+                
+                // Reset user answers
+                userAnswers = {};
+                
+                // Enable validate button
+                validateBtn.disabled = false;
+                validateBtn.innerHTML = '<span style="font-size: 1.2em;">✓</span> Validate All Answers';
+                
+                // Hide score container
+                scoreContainer.style.display = 'none';
+                
+                // Re-enable clicking
+                document.querySelectorAll('.option, .tf-option, .matching-select').forEach(item => {
+                    item.disabled = false;
+                });
+            });
+            
+            // Validate button functionality
+            validateBtn.addEventListener('click', function() {
+                if (isSubmitted) return;
+                
+                isSubmitted = true;
+                let totalQuestions = 23; // Total questions
+                let correctCount = 0;
+                let exerciseScores = {};
+                
+                // Check each question
+                for (let q = 1; q <= totalQuestions; q++) {
+                    const questionId = q.toString();
+                    const userAnswer = userAnswers[questionId];
+                    const correctAnswer = correctAnswers[questionId];
+                    const questionElement = document.getElementById(`q${questionId}`);
+                    const feedbackElement = document.getElementById(`fb${questionId}`);
+                    
+                    // Determine which exercise this question belongs to
+                    let exerciseNum = '1';
+                    if (q >= 4 && q <= 10) exerciseNum = '2';
+                    else if (q === 14) {
+                        // Special handling for matching exercise
+                        checkMatchingExercise();
+                        continue;
+                    }
+                    else if (q >= 15 && q <= 17) exerciseNum = '4';
+                    else if (q >= 18 && q <= 20) exerciseNum = '5';
+                    else if (q >= 21 && q <= 23) exerciseNum = '6';
+                    
+                    // Initialize exercise score if not exists
+                    if (!exerciseScores[exerciseNum]) {
+                        exerciseScores[exerciseNum] = { correct: 0, total: 0 };
+                    }
+                    exerciseScores[exerciseNum].total++;
+                    
+                    // Handle True/False questions differently
+                    const isTFQuestion = q >= 4 && q <= 10;
+                    
+                    if (userAnswer !== undefined) {
+                        if (userAnswer === correctAnswer) {
+                            // Correct answer
+                            questionElement.classList.add('correct');
+                            feedbackElement.textContent = '✓ Correct!';
+                            feedbackElement.className = 'feedback correct-feedback';
+                            correctCount++;
+                            exerciseScores[exerciseNum].correct++;
+                            
+                            // Mark selected option as correct
+                            if (isTFQuestion) {
+                                const selectedTF = document.querySelector(`.tf-option[data-question="${questionId}"].selected`);
+                                if (selectedTF) selectedTF.classList.add('correct');
+                            } else {
+                                const selectedOption = document.querySelector(`.option[data-question="${questionId}"].selected`);
+                                if (selectedOption) selectedOption.classList.add('correct');
+                            }
+                        } else {
+                            // Incorrect answer
+                            questionElement.classList.add('incorrect');
+                            
+                            if (isTFQuestion) {
+                                feedbackElement.textContent = `✗ Correct answer: ${getTFAnswerText(correctAnswer)}`;
+                                const selectedTF = document.querySelector(`.tf-option[data-question="${questionId}"].selected`);
+                                if (selectedTF) selectedTF.classList.add('incorrect');
+                            } else {
+                                const correctOptionText = getOptionText(questionId, correctAnswer);
+                                feedbackElement.textContent = `✗ Correct answer: ${correctOptionText}`;
+                                const selectedOption = document.querySelector(`.option[data-question="${questionId}"].selected`);
+                                if (selectedOption) selectedOption.classList.add('incorrect');
+                            }
+                            
+                            feedbackElement.className = 'feedback incorrect-feedback';
+                            
+                            // Also show correct option for multiple choice
+                            if (!isTFQuestion) {
+                                const correctOption = document.querySelector(`.option[data-question="${questionId}"][data-value="${correctAnswer}"]`);
+                                if (correctOption) correctOption.classList.add('correct');
+                            }
+                        }
+                    } else {
+                        // No answer given
+                        questionElement.classList.add('incorrect');
+                        
+                        if (isTFQuestion) {
+                            feedbackElement.textContent = `✗ Correct answer: ${getTFAnswerText(correctAnswer)}`;
+                        } else {
+                            const correctOptionText = getOptionText(questionId, correctAnswer);
+                            feedbackElement.textContent = `✗ Correct answer: ${correctOptionText}`;
+                            
+                            // Show correct option
+                            const correctOption = document.querySelector(`.option[data-question="${questionId}"][data-value="${correctAnswer}"]`);
+                            if (correctOption) correctOption.classList.add('correct');
+                        }
+                        
+                        feedbackElement.className = 'feedback incorrect-feedback';
+                    }
+                    
+                    feedbackElement.style.display = 'block';
+                    
+                    // Disable further interaction
+                    if (isTFQuestion) {
+                        document.querySelectorAll(`.tf-option[data-question="${questionId}"]`).forEach(opt => {
+                            opt.style.cursor = 'default';
+                        });
+                    } else {
+                        document.querySelectorAll(`.option[data-question="${questionId}"]`).forEach(opt => {
+                            opt.style.cursor = 'default';
+                        });
+                    }
+                }
+                
+                // Function to check matching exercise
+                function checkMatchingExercise() {
+                    const exerciseNum = '3';
+                    if (!exerciseScores[exerciseNum]) {
+                        exerciseScores[exerciseNum] = { correct: 0, total: 4 };
+                    }
+                    
+                    const words = ['a', 'b', 'c', 'd'];
+                    let matchingCorrect = 0;
+                    
+                    words.forEach(word => {
+                        const key = `14${word}`;
+                        const userAnswer = userAnswers[key];
+                        const correctAnswer = correctAnswers[key];
+                        const row = document.getElementById(`match${words.indexOf(word) + 1}`);
+                        const select = document.querySelector(`.matching-select[data-word="${word}"]`);
+                        
+                        if (userAnswer === correctAnswer) {
+                            row.classList.add('correct');
+                            select.classList.add('correct');
+                            matchingCorrect++;
+                            exerciseScores[exerciseNum].correct++;
+                        } else if (userAnswer !== undefined) {
+                            row.classList.add('incorrect');
+                            select.classList.add('incorrect');
+                        } else {
+                            row.classList.add('incorrect');
+                        }
+                        
+                        // Disable select
+                        select.disabled = true;
+                    });
+                    
+                    // Update matching exercise feedback
+                    const feedbackElement = document.getElementById('fb14');
+                    if (matchingCorrect === 4) {
+                        feedbackElement.textContent = '✓ Perfect! All matches are correct.';
+                        feedbackElement.className = 'feedback correct-feedback';
+                    } else {
+                        feedbackElement.textContent = `✗ You got ${matchingCorrect} out of 4 correct. Correct matches: porridge → a simple dish of oatmeal, discouragement → feeling of sadness, stolen naps → sleep taken quickly, determination → quality of being determined`;
+                        feedbackElement.className = 'feedback incorrect-feedback';
+                    }
+                    feedbackElement.style.display = 'block';
+                    
+                    // Add matching correct to total
+                    correctCount += matchingCorrect;
+                }
+                
+                // Calculate score percentage
+                const percentage = Math.round((correctCount / totalQuestions) * 100);
+                
+                // Display score
+                scoreText.textContent = `${percentage}%`;
+                scoreFill.style.background = `conic-gradient(#27ae60 ${percentage * 3.6}deg, #f0f0f0 ${percentage * 3.6}deg)`;
+                scoreContainer.style.display = 'block';
+                
+                // Set appreciation message
+                let message = '';
+                let messageClass = '';
+                
+                if (percentage >= 90) {
+                    message = '🏆 Excellent! You have exceptional reading comprehension skills!';
+                    messageClass = 'excellent';
+                } else if (percentage >= 75) {
+                    message = '🌟 Very Good! You understand the story very well.';
+                    messageClass = 'very-good';
+                } else if (percentage >= 60) {
+                    message = '👍 Good! You grasped the main ideas of the story.';
+                    messageClass = 'good';
+                } else {
+                    message = '📖 Needs Improvement. Try reading the story again carefully.';
+                    messageClass = 'needs-improvement';
+                }
+                
+                appreciationMessage.textContent = message;
+                appreciationMessage.className = `appreciation ${messageClass}`;
+                
+                // Build exercise summary
+                let summaryHTML = '';
+                for (let ex = 1; ex <= 6; ex++) {
+                    if (exerciseScores[ex]) {
+                        const score = exerciseScores[ex];
+                        const exPercentage = Math.round((score.correct / score.total) * 100);
+                        const color = exerciseColors[ex];
+                        
+                        summaryHTML += `
+                            <div class="summary-item">
+                                <div>
+                                    <span class="exercise-color" style="background: ${color};"></span>
+                                    <strong>Exercise ${ex}:</strong> ${getExerciseTitle(ex)}
+                                </div>
+                                <div>${score.correct}/${score.total} (${exPercentage}%)</div>
+                            </div>
+                        `;
+                    }
+                }
+                
+                // Add total score
+                summaryHTML += `
+                    <div class="summary-item" style="font-weight: bold; border-top: 2px solid #8B4513; margin-top: 10px; padding-top: 15px;">
+                        <div>📊 <strong>Total Score</strong></div>
+                        <div>${correctCount}/${totalQuestions} (${percentage}%)</div>
+                    </div>
+                `;
+                
+                exerciseSummary.innerHTML = summaryHTML;
+                
+                // Disable validate button
+                validateBtn.disabled = true;
+                validateBtn.innerHTML = '<span style="font-size: 1.2em;">✓</span> Answers Validated';
+                
+                // Scroll to score
+                scoreContainer.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Helper functions
+            function getTFAnswerText(value) {
+                switch(value) {
+                    case 'T': return 'T (True)';
+                    case 'F': return 'F (False)';
+                    case 'NG': return 'NG (Not Given)';
+                    default: return value;
+                }
+            }
+            
+            function getOptionText(questionId, value) {
+                const optionElement = document.querySelector(`.option[data-question="${questionId}"][data-value="${value}"]`);
+                if (optionElement) {
+                    const letter = optionElement.querySelector('.option-letter').textContent;
+                    const text = optionElement.querySelector('span').textContent;
+                    return `${letter}) ${text}`;
+                }
+                return '';
+            }
+            
+            function getExerciseTitle(num) {
+                const titles = {
+                    '1': 'Multiple Choice',
+                    '2': 'True/False/Not Given',
+                    '3': 'Vocabulary Matching',
+                    '4': 'Grammar Practice',
+                    '5': 'Understanding Details',
+                    '6': 'Story Themes and Messages'
+                };
+                return titles[num] || `Exercise ${num}`;
+            }
+        });
+    </script>
+</body>
+</html>
